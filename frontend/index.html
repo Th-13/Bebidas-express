@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11130f">
+    <meta name="api-base" content="">
+    <meta name="description" content="Peça bebidas de lojas próximas com o Bebida Express.">
+    <title>Bebida Express — seu brinde chega rápido</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Bebida Express, início">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>BEBIDA<span class="brand-light">EXPRESS</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="open-indicator"><span></span> DELIVERY ATIVO</span>
+        <button id="demo-button" class="button button-quiet" type="button">Explorar demonstração</button>
+      </div>
+    </header>
+
+    <div id="app-message" class="message-bar" role="status" aria-live="polite" hidden></div>
+    <div id="mode-banner" class="mode-banner" role="status" hidden></div>
+
+    <main>
+      <section id="auth-view" class="auth-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> BEBIDAS NA SUA PORTA</p>
+          <h1>Seu próximo<br>brinde está <em>perto.</em></h1>
+          <p class="hero-description">Encontre lojas da sua região, escolha seus favoritos e acompanhe cada etapa. Gelado, rápido e sem complicação.</p>
+          <div class="hero-proof">
+            <div class="proof-item"><strong>01</strong><span>Encontre<br>lojas próximas</span></div>
+            <div class="proof-divider"></div>
+            <div class="proof-item"><strong>02</strong><span>Monte seu<br>pedido</span></div>
+            <div class="proof-divider"></div>
+            <div class="proof-item"><strong>03</strong><span>Receba<br>em casa</span></div>
+          </div>
+          <p class="legal-note">Venda e entrega de bebidas alcoólicas somente para maiores de 18 anos.</p>
+        </div>
+
+        <section class="auth-card" aria-labelledby="auth-title">
+          <div class="card-topline"><span>ACESSO SEGURO</span><span class="card-dot"></span></div>
+          <h2 id="auth-title">Boas-vindas.</h2>
+          <p id="auth-subtitle" class="muted">Entre para continuar seu pedido.</p>
+          <form id="auth-form">
+            <div id="name-field" class="field" hidden>
+              <label for="name">Seu nome</label>
+              <input id="name" name="nome" autocomplete="name" minlength="2" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="role">Quero acessar como</label>
+              <select id="role" name="tipo_usuario">
+                <option value="cliente">Cliente</option>
+                <option value="lojista">Lojista</option>
+              </select>
+            </div>
+            <div id="store-fields" class="store-fields" hidden>
+              <div class="field">
+                <label for="store-name">Nome da loja</label>
+                <input id="store-name" name="nome_fantasia" maxlength="120">
+              </div>
+              <div class="field">
+                <label for="store-address">Endereço</label>
+                <input id="store-address" name="endereco" maxlength="240" autocomplete="street-address">
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="store-latitude">Latitude</label>
+                  <input id="store-latitude" name="latitude" type="number" step="any" min="-90" max="90">
+                </div>
+                <div class="field">
+                  <label for="store-longitude">Longitude</label>
+                  <input id="store-longitude" name="longitude" type="number" step="any" min="-180" max="180">
+                </div>
+              </div>
+              <div class="field">
+                <label for="store-radius">Raio de entrega (km)</label>
+                <input id="store-radius" name="raio_entrega_km" type="number" min="1" max="100" step="1" value="10">
+              </div>
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="field">
+              <label for="password">Senha</label>
+              <input id="password" name="senha" type="password" autocomplete="current-password" minlength="10" maxlength="72" required>
+              <small id="password-hint" class="field-hint" hidden>Use pelo menos 10 caracteres.</small>
+            </div>
+            <button id="auth-submit" class="button button-primary button-wide" type="submit">Entrar na minha conta <span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="auth-switch"><span id="switch-copy">Ainda não tem uma conta?</span> <button id="switch-auth" class="text-button" type="button">Criar conta</button></p>
+          <p class="auth-footnote">Ao continuar, você confirma que tem 18 anos ou mais.</p>
+        </section>
+      </section>
+
+      <section id="dashboard" class="dashboard" hidden>
+        <div class="dashboard-header">
+          <div>
+            <p id="dashboard-eyebrow" class="eyebrow"><span class="eyebrow-line"></span> SEU ESPAÇO</p>
+            <h1 id="dashboard-title">Olá, <em>tudo bem?</em></h1>
+          </div>
+          <button id="signout-button" class="button button-quiet" type="button">Sair da conta</button>
+        </div>
+        <div id="customer-view" hidden>
+          <section class="location-panel">
+            <div class="location-copy">
+              <span class="location-icon" aria-hidden="true">⌖</span>
+              <div>
+                <h2>Onde entregamos?</h2>
+                <p>Use sua localização ou informe as coordenadas do endereço.</p>
+              </div>
+            </div>
+            <form id="location-form" class="location-form">
+              <div class="field">
+                <label for="customer-latitude">Latitude</label>
+                <input id="customer-latitude" type="number" step="any" min="-90" max="90" placeholder="-23.5505" required>
+              </div>
+              <div class="field">
+                <label for="customer-longitude">Longitude</label>
+                <input id="customer-longitude" type="number" step="any" min="-180" max="180" placeholder="-46.6333" required>
+              </div>
+              <button id="geolocation-button" class="button button-quiet" type="button" aria-label="Usar minha localização">Usar GPS</button>
+              <button class="button button-primary" type="submit">Buscar lojas <span aria-hidden="true">→</span></button>
+            </form>
+          </section>
+
+          <div class="shop-layout">
+            <section class="catalog-section">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow"><span class="eyebrow-line"></span> SELEÇÃO DA CASA</p>
+                  <h2>Lojas <em>por perto.</em></h2>
+                </div>
+                <label class="search-field">
+                  <span class="sr-only">Buscar bebidas</span>
+                  <span aria-hidden="true">⌕</span>
+                  <input id="product-search" type="search" placeholder="Buscar bebidas">
+                </label>
+              </div>
+              <div id="category-filters" class="filter-row" aria-label="Filtrar por categoria"></div>
+              <div id="store-list" class="store-list">
+                <div class="empty-state"><span aria-hidden="true">⌖</span><h3>Vamos encontrar sua loja?</h3><p>Informe sua localização para ver as opções que entregam aí.</p></div>
+              </div>
+            </section>
+
+            <aside class="cart-panel">
+              <div class="cart-heading">
+                <div><p class="eyebrow"><span class="eyebrow-line"></span> SEU PEDIDO</p><h2>Carrinho <span id="cart-count" class="count-pill">0</span></h2></div>
+                <span class="cart-symbol" aria-hidden="true">⌑</span>
+              </div>
+              <p id="cart-store-name" class="cart-store muted">Escolha uma loja para começar.</p>
+              <div id="cart-items" class="cart-items">
+                <div class="cart-empty">Seu carrinho está esperando<br>por algo gelado.</div>
+              </div>
+              <div class="cart-total"><span>Subtotal</span><strong id="cart-total">R$ 0,00</strong></div>
+              <button id="checkout-button" class="button button-primary button-wide" type="button" disabled>Finalizar pedido <span aria-hidden="true">→</span></button>
+              <p class="cart-footnote">O pedido será enviado somente após a confirmação.</p>
+            </aside>
+          </div>
+
+          <section class="orders-section">
+            <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> ACOMPANHAMENTO</p><h2>Seus <em>pedidos.</em></h2></div><button id="refresh-orders" class="button button-quiet" type="button">Atualizar</button></div>
+            <div id="customer-orders" class="order-grid"></div>
+          </section>
+        </div>
+
+        <div id="merchant-view" hidden>
+          <section class="merchant-grid">
+            <section class="merchant-card">
+              <div class="section-heading compact-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> CATÁLOGO DA LOJA</p><h2>Adicionar <em>produto.</em></h2></div></div>
+              <form id="product-form" class="product-form">
+                <div class="field"><label for="product-name">Nome</label><input id="product-name" name="nome" maxlength="120" required></div>
+                <div class="field"><label for="product-description">Descrição</label><textarea id="product-description" name="descricao" rows="2" maxlength="500"></textarea></div>
+                <div class="field-grid">
+                  <div class="field"><label for="product-category">Categoria</label><select id="product-category" name="categoria"><option value="cervejas">Cervejas</option><option value="destilados">Destilados</option><option value="vinhos">Vinhos</option><option value="sem_alcool">Sem álcool</option><option value="outros">Outros</option></select></div>
+                  <div class="field"><label for="product-price">Preço (R$)</label><input id="product-price" name="preco" type="number" min="0.01" max="1000000" step="0.01" required></div>
+                </div>
+                <div class="field-grid">
+                  <div class="field"><label for="product-stock">Estoque</label><input id="product-stock" name="estoque" type="number" min="0" max="100000" step="1" value="0" required></div>
+                  <div class="field"><label for="product-image">Imagem (opcional)</label><input id="product-image" name="imagem_url" type="url" maxlength="2048" placeholder="https://..."></div>
+                </div>
+                <button class="button button-primary" type="submit">Salvar produto <span aria-hidden="true">↗</span></button>
+              </form>
+            </section>
+            <section class="merchant-card">
+              <div class="section-heading compact-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> ESTOQUE</p><h2>Seus <em>produtos.</em></h2></div><button id="refresh-products" class="button button-quiet" type="button">Atualizar</button></div>
+              <div id="merchant-products" class="merchant-list"></div>
+            </section>
+          </section>
+          <section class="orders-section merchant-orders">
+            <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> OPERAÇÃO</p><h2>Pedidos <em>recebidos.</em></h2></div><button id="refresh-merchant-orders" class="button button-quiet" type="button">Atualizar</button></div>
+            <div id="merchant-orders" class="order-grid"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand-small" href="/" aria-label="Bebida Express, início"><span class="brand-mark" aria-hidden="true">B</span><span>BEBIDA<span class="brand-light">EXPRESS</span></span></a>
+      <span>Feito para brindar bons momentos. <strong>18+</strong></span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11130f">
+    <meta name="api-base" content="">
+    <meta name="description" content="Peça bebidas de lojas próximas com o Bebida Express.">
+    <title>Bebida Express — seu brinde chega rápido</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/app.js" defer></script>
+  </head> 
+  <style>
+   :root {
+  color-scheme: dark;
+  --page: #11130f;
+  --surface: #191c17;
+  --surface-raised: #20231d;
+  --border: rgba(235, 239, 218, .11);
+  --text: #f0f1e8;
+  --muted: #9c9f91;
+  --accent: #d7fa6a;
+  --accent-dark: #12160a;
+  --orange: #e2a36d;
+  --danger: #ff8b78;
+  --radius: 18px;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  background: var(--page);
+  color: var(--text);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 75% 13%, rgba(80, 95, 48, .13), transparent 31rem),
+    radial-gradient(ellipse at 12% 45%, rgba(74, 81, 46, .08), transparent 28rem),
+    var(--page);
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+em { color: var(--accent); font-style: normal; }
+[hidden] { display: none !important; }
+
+.topbar, .site-footer {
+  width: min(1240px, calc(100% - 64px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar {
+  min-height: 86px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-family: Manrope, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.brand-mark {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px 10px 10px 3px;
+  background: var(--accent);
+  color: #14170e;
+  font-family: Manrope, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.08em;
+}
+
+.brand-light { color: #a4a897; font-weight: 500; }
+.topbar-actions { display: flex; align-items: center; gap: 24px; }
+.open-indicator { display: flex; align-items: center; gap: 8px; color: #c1c5b7; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+.open-indicator span, .card-dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(215, 250, 106, .6); }
+
+.button {
+  min-height: 45px;
+  padding: 0 17px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  color: var(--text);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+
+.button:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(215, 250, 106, .48); }
+.button:focus-visible, .text-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.button:disabled { cursor: not-allowed; opacity: .46; }
+.button-quiet { color: #d3d5ca; background: rgba(255,255,255,.025); }
+.button-primary { border-color: var(--accent); background: var(--accent); color: var(--accent-dark); }
+.button-primary:hover:not(:disabled) { background: #e4ff91; }
+.button-wide { width: 100%; }
+
+main { width: min(1240px, calc(100% - 64px)); margin: 0 auto; }
+.auth-layout { min-height: 690px; padding: 77px 0 90px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(42px, 9vw, 130px); }
+.hero-copy { max-width: 590px; }
+.eyebrow { margin: 0 0 17px; color: #aeb19f; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.eyebrow-line { display: inline-block; width: 20px; height: 1px; margin: 0 9px 3px 0; background: var(--accent); }
+h1, h2, h3, p { margin-top: 0; }
+.hero-copy h1, .dashboard-header h1 { margin: 0; font-family: Manrope, sans-serif; font-size: clamp(48px, 6vw, 78px); font-weight: 600; letter-spacing: -.07em; line-height: 1.03; }
+.hero-description { max-width: 430px; margin: 25px 0 0; color: #a9ac9f; font-size: 15px; line-height: 1.8; }
+.hero-proof { display: flex; align-items: center; gap: 25px; margin-top: 53px; }
+.proof-item { display: flex; align-items: center; gap: 12px; }
+.proof-item strong { color: var(--accent); font-family: Manrope, sans-serif; font-size: 23px; font-weight: 500; letter-spacing: -.05em; }
+.proof-item span { color: #aeb1a2; font-size: 11px; line-height: 1.45; }
+.proof-divider { width: 1px; height: 30px; background: var(--border); }
+.legal-note { margin: 38px 0 0; color: #777b6e; font-size: 10px; }
+
+.auth-card, .merchant-card, .cart-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(255,255,255,.035), transparent 55%), var(--surface);
+}
+
+.auth-card { width: 100%; max-width: 440px; justify-self: end; padding: 32px; box-shadow: 0 25px 100px rgba(0,0,0,.2); }
+.card-topline { margin-bottom: 25px; display: flex; align-items: center; justify-content: space-between; color: #9b9f91; font-size: 9px; font-weight: 700; letter-spacing: .15em; }
+.auth-card h2 { margin: 0 0 7px; font-family: Manrope, sans-serif; font-size: 29px; font-weight: 600; letter-spacing: -.05em; }
+.muted, .auth-card > p { color: var(--muted); }
+.auth-card > .muted { margin-bottom: 25px; font-size: 12px; }
+.field { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.field + .field, .field-grid + .field { margin-top: 15px; }
+.field label { color: #c9ccbf; font-size: 11px; font-weight: 600; }
+.field input, .field select, .field textarea, .search-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 0 13px;
+  border: 1px solid rgba(235,239,218,.12);
+  border-radius: 9px;
+  color: var(--text);
+  background: #12140f;
+  font-size: 12px;
+}
+.field select { appearance: auto; }
+.field textarea { min-height: 72px; padding-top: 11px; resize: vertical; }
+.field input::placeholder, .search-field input::placeholder { color: #666b5e; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 15px; }
+.store-fields { margin: 16px 0; padding: 15px; border: 1px solid var(--border); border-radius: 12px; background: rgba(0,0,0,.13); }
+.store-fields .field-grid { margin-top: 14px; }
+.field-hint { color: #8d9183; font-size: 10px; }
+#auth-submit { margin-top: 22px; }
+.auth-switch { margin: 22px 0 0; color: #9da092; text-align: center; font-size: 11px; }
+.text-button { padding: 0; border: 0; color: var(--accent); background: transparent; font-size: inherit; font-weight: 700; }
+.auth-footnote { margin: 22px 0 0; padding-top: 17px; border-top: 1px solid var(--border); color: #777b6f !important; text-align: center; font-size: 9px !important; }
+
+.message-bar, .mode-banner { width: min(1240px, calc(100% - 64px)); margin: 14px auto 0; padding: 12px 16px; border-radius: 10px; font-size: 12px; }
+.message-bar { border: 1px solid rgba(255,139,120,.27); background: rgba(255,139,120,.08); color: #ffb1a3; }
+.message-bar[data-kind="success"] { border-color: rgba(215,250,106,.25); background: rgba(215,250,106,.07); color: var(--accent); }
+.mode-banner { border: 1px solid rgba(226,163,109,.27); background: rgba(226,163,109,.07); color: #e8b88f; }
+
+.dashboard { padding: 58px 0 90px; }
+.dashboard-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 35px; }
+.dashboard-header h1 { font-size: clamp(36px, 4vw, 52px); }
+.dashboard-header .eyebrow { margin-bottom: 10px; }
+.location-panel { padding: 22px 25px; border: 1px solid var(--border); border-radius: var(--radius); display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--surface); }
+.location-copy { display: flex; align-items: center; gap: 15px; }
+.location-icon { width: 40px; height: 40px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 12px; color: var(--accent); background: rgba(215,250,106,.1); font-size: 24px; }
+.location-copy h2 { margin: 0 0 4px; font-family: Manrope, sans-serif; font-size: 16px; letter-spacing: -.03em; }
+.location-copy p { margin: 0; color: var(--muted); font-size: 10px; }
+.location-form { display: flex; align-items: flex-end; gap: 9px; }
+.location-form .field { width: 120px; }
+.location-form .field label { font-size: 9px; }
+.location-form .field input { min-height: 40px; }
+.location-form .button { min-height: 40px; padding: 0 12px; font-size: 10px; }
+.shop-layout { display: grid; grid-template-columns: minmax(0, 1fr) 315px; align-items: start; gap: 28px; margin-top: 43px; }
+.section-heading { margin-bottom: 21px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.section-heading .eyebrow { margin-bottom: 8px; }
+.section-heading h2, .cart-heading h2, .merchant-card h2 { margin: 0; font-family: Manrope, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -.055em; }
+.search-field { width: min(230px, 40%); min-height: 42px; padding: 0 11px; border: 1px solid var(--border); border-radius: 9px; display: flex; align-items: center; gap: 9px; color: var(--accent); background: var(--surface); }
+.search-field input { min-height: 38px; padding: 0; border: 0; background: transparent; outline: 0; }
+.search-field input:focus-visible { outline: 0; }
+.search-field:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.filter-chip { min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; color: #aaae9e; background: transparent; font-size: 10px; }
+.filter-chip[aria-pressed="true"] { border-color: rgba(215,250,106,.45); color: var(--accent); background: rgba(215,250,106,.08); }
+.store-list { display: grid; gap: 17px; }
+.store-card { padding: 19px; border: 1px solid var(--border); border-radius: 14px; background: rgba(25,28,23,.72); }
+.store-card-head { margin-bottom: 16px; display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+.store-card-head h3 { margin: 0 0 5px; font-family: Manrope, sans-serif; font-size: 16px; letter-spacing: -.035em; }
+.store-card-head p { margin: 0; color: var(--muted); font-size: 10px; }
+.distance-tag { padding: 6px 8px; border-radius: 7px; color: var(--accent); background: rgba(215,250,106,.08); font-size: 9px; white-space: nowrap; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.product-card { min-width: 0; padding: 11px; border: 1px solid rgba(235,239,218,.08); border-radius: 11px; background: #151712; }
+.product-visual { width: 100%; height: 92px; margin-bottom: 10px; border-radius: 8px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 20%, rgba(215,250,106,.17), transparent 70%), #1d2117; }
+.product-visual img { width: 100%; height: 100%; object-fit: cover; }
+.bottle-symbol { color: var(--accent); font-size: 30px; }
+.product-card h4 { margin: 0 0 5px; overflow: hidden; color: #eceee4; font-size: 11px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.product-card p { min-height: 27px; margin: 0 0 9px; color: #909486; font-size: 9px; line-height: 1.5; }
+.product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.product-bottom strong { color: var(--accent); font-family: Manrope, sans-serif; font-size: 13px; }
+.add-button { width: 30px; height: 30px; border: 0; border-radius: 8px; color: #16190f; background: var(--accent); font-size: 18px; font-weight: 600; }
+.empty-state { padding: 43px 15px; border: 1px dashed rgba(235,239,218,.14); border-radius: 14px; color: var(--muted); text-align: center; }
+.empty-state > span { color: var(--accent); font-size: 28px; }
+.empty-state h3 { margin: 10px 0 7px; color: var(--text); font-family: Manrope, sans-serif; font-size: 15px; }
+.empty-state p { margin: 0; font-size: 11px; }
+.cart-panel { position: sticky; top: 20px; padding: 20px; }
+.cart-heading { display: flex; justify-content: space-between; align-items: flex-start; }
+.cart-heading .eyebrow { margin-bottom: 8px; }
+.cart-heading h2 { font-size: 21px; }
+.count-pill { padding: 4px 7px; border-radius: 7px; color: var(--accent); background: rgba(215,250,106,.1); font-family: 'DM Sans', sans-serif; font-size: 10px; vertical-align: middle; }
+.cart-symbol { color: var(--accent); font-size: 24px; }
+.cart-store { margin: 10px 0 15px; font-size: 10px; }
+.cart-items { min-height: 155px; padding: 11px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.cart-empty { padding-top: 39px; color: #73786a; text-align: center; font-size: 10px; line-height: 1.6; }
+.cart-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 9px 0; }
+.cart-row + .cart-row { border-top: 1px solid rgba(235,239,218,.06); }
+.cart-row h4 { margin: 0 0 3px; font-size: 10px; }
+.cart-row p { margin: 0; color: var(--muted); font-size: 9px; }
+.quantity-control { display: flex; align-items: center; gap: 7px; color: #dce0cf; font-size: 10px; }
+.quantity-control button { width: 22px; height: 22px; border: 1px solid var(--border); border-radius: 6px; color: var(--text); background: transparent; }
+.cart-total { padding: 16px 0; display: flex; align-items: center; justify-content: space-between; color: #aeb2a2; font-size: 11px; }
+.cart-total strong { color: var(--text); font-family: Manrope, sans-serif; font-size: 17px; }
+.cart-footnote { margin: 11px 0 0; color: #75796d; text-align: center; font-size: 9px; line-height: 1.5; }
+.orders-section { margin-top: 56px; }
+.order-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.order-card { padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.order-card-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.order-card h3 { margin: 0 0 5px; font-family: Manrope, sans-serif; font-size: 13px; }
+.order-card p { margin: 0; color: var(--muted); font-size: 10px; }
+.status-tag { padding: 5px 7px; border-radius: 6px; color: var(--accent); background: rgba(215,250,106,.08); font-size: 9px; white-space: nowrap; }
+.order-items { margin: 13px 0; padding: 11px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); color: #b6baac; font-size: 10px; line-height: 1.7; }
+.order-card-foot { display: flex; justify-content: space-between; color: #999e8d; font-size: 10px; }
+.order-card-foot strong { color: var(--text); }
+.security-code { margin-top: 12px; padding: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; color: #bfc2b4; background: rgba(215,250,106,.06); font-size: 9px; }
+.security-code strong { color: var(--accent); font-size: 18px; letter-spacing: .2em; }
+.order-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.order-actions .button { min-height: 34px; padding: 0 10px; font-size: 9px; }
+.delivery-code-input { width: 145px; min-height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); background: #12140f; font-size: 10px; letter-spacing: .08em; }
+
+.merchant-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.merchant-card { padding: 22px; }
+.compact-heading { align-items: center; }
+.compact-heading h2 { font-size: 22px; }
+.product-form .field-grid { margin: 14px 0 0; }
+.product-form > .field { margin: 0; }
+.product-form > .field + .field { margin-top: 14px; }
+.product-form > .button { margin-top: 18px; }
+.merchant-list { display: grid; gap: 8px; }
+.merchant-product { padding: 11px; border: 1px solid rgba(235,239,218,.07); border-radius: 9px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.merchant-product h3 { margin: 0 0 4px; font-size: 11px; }
+.merchant-product p { margin: 0; color: var(--muted); font-size: 9px; }
+.merchant-product .button { min-height: 31px; padding: 0 9px; font-size: 9px; }
+.merchant-orders { margin-top: 48px; }
+.empty-inline { padding: 20px 0; color: var(--muted); font-size: 11px; }
+.site-footer { min-height: 76px; border-top: 1px solid var(--border); color: #777b6e; font-size: 10px; }
+.site-footer strong { color: var(--accent); font-size: 9px; }
+.brand-small { font-size: 10px; }
+.brand-small .brand-mark { width: 24px; height: 24px; border-radius: 8px 8px 8px 2px; font-size: 13px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+@media (max-width: 980px) {
+  .auth-layout { gap: 40px; grid-template-columns: 1fr .9fr; }
+  .hero-proof { gap: 15px; }
+  .proof-item { gap: 8px; }
+  .location-panel { align-items: flex-start; flex-direction: column; }
+  .location-form { width: 100%; }
+  .location-form .field { flex: 1; }
+}
+
+@media (max-width: 760px) {
+  .topbar, .site-footer, main { width: min(100% - 36px, 600px); }
+  .topbar { min-height: 72px; }
+  .open-indicator { display: none; }
+  .topbar-actions { gap: 10px; }
+  .button { min-height: 41px; padding: 0 12px; }
+  .auth-layout { min-height: auto; padding: 57px 0 67px; grid-template-columns: 1fr; gap: 34px; }
+  .hero-copy h1 { font-size: clamp(48px, 13vw, 66px); }
+  .hero-description { margin-top: 17px; font-size: 13px; }
+  .hero-proof { margin-top: 29px; }
+  .legal-note { margin-top: 24px; }
+  .auth-card { max-width: none; justify-self: stretch; padding: 24px; }
+  .message-bar, .mode-banner { width: calc(100% - 36px); }
+  .dashboard { padding: 39px 0 65px; }
+  .dashboard-header { align-items: flex-start; }
+  .dashboard-header .button { flex: 0 0 auto; }
+  .location-panel { padding: 18px; }
+  .location-form { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .location-form .field { width: auto; }
+  .shop-layout { grid-template-columns: 1fr; gap: 23px; margin-top: 34px; }
+  .cart-panel { position: static; grid-row: 1; }
+  .cart-items { min-height: 95px; }
+  .cart-empty { padding-top: 25px; }
+  .merchant-grid { grid-template-columns: 1fr; }
+  .section-heading h2 { font-size: 24px; }
+  .site-footer { gap: 12px; font-size: 9px; }
+}
+
+@media (max-width: 420px) {
+  .topbar, .site-footer, main { width: calc(100% - 28px); }
+  .brand { gap: 7px; font-size: 10px; }
+  .brand-mark { width: 26px; height: 26px; }
+  .topbar-actions .button { padding: 0 9px; font-size: 9px; }
+  .hero-proof { gap: 10px; }
+  .proof-item { gap: 6px; }
+  .proof-item strong { font-size: 19px; }
+  .proof-item span { font-size: 9px; }
+  .proof-divider { height: 24px; }
+  .field-grid { gap: 8px; }
+  .dashboard-header h1 { font-size: 34px; }
+  .dashboard-header > .button { font-size: 9px; }
+  .location-form { gap: 7px; }
+  .location-form .button { padding: 0 8px; font-size: 9px; }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+  .search-field { width: 100%; }
+  .site-footer { align-items: flex-start; flex-direction: column; justify-content: center; }
+}
+ 
+  </style>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Bebida Express, início">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>BEBIDA<span class="brand-light">EXPRESS</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="open-indicator"><span></span> DELIVERY ATIVO</span>
+        <button id="demo-button" class="button button-quiet" type="button">Explorar demonstração</button>
+      </div>
+    </header>
+
+    <div id="app-message" class="message-bar" role="status" aria-live="polite" hidden></div>
+    <div id="mode-banner" class="mode-banner" role="status" hidden></div>
+
+    <main>
+      <section id="auth-view" class="auth-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> BEBIDAS NA SUA PORTA</p>
+          <h1>Seu próximo<br>brinde está <em>perto.</em></h1>
+          <p class="hero-description">Encontre lojas da sua região, escolha seus favoritos e acompanhe cada etapa. Gelado, rápido e sem complicação.</p>
+          <div class="hero-proof">
+            <div class="proof-item"><strong>01</strong><span>Encontre<br>lojas próximas</span></div>
+            <div class="proof-divider"></div>
+            <div class="proof-item"><strong>02</strong><span>Monte seu<br>pedido</span></div>
+            <div class="proof-divider"></div>
+            <div class="proof-item"><strong>03</strong><span>Receba<br>em casa</span></div>
+          </div>
+          <p class="legal-note">Venda e entrega de bebidas alcoólicas somente para maiores de 18 anos.</p>
+        </div>
+
+        <section class="auth-card" aria-labelledby="auth-title">
+          <div class="card-topline"><span>ACESSO SEGURO</span><span class="card-dot"></span></div>
+          <h2 id="auth-title">Boas-vindas.</h2>
+          <p id="auth-subtitle" class="muted">Entre para continuar seu pedido.</p>
+          <form id="auth-form">
+            <div id="name-field" class="field" hidden>
+              <label for="name">Seu nome</label>
+              <input id="name" name="nome" autocomplete="name" minlength="2" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="role">Quero acessar como</label>
+              <select id="role" name="tipo_usuario">
+                <option value="cliente">Cliente</option>
+                <option value="lojista">Lojista</option>
+              </select>
+            </div>
+            <div id="store-fields" class="store-fields" hidden>
+              <div class="field">
+                <label for="store-name">Nome da loja</label>
+                <input id="store-name" name="nome_fantasia" maxlength="120">
+              </div>
+              <div class="field">
+                <label for="store-address">Endereço</label>
+                <input id="store-address" name="endereco" maxlength="240" autocomplete="street-address">
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="store-latitude">Latitude</label>
+                  <input id="store-latitude" name="latitude" type="number" step="any" min="-90" max="90">
+                </div>
+                <div class="field">
+                  <label for="store-longitude">Longitude</label>
+                  <input id="store-longitude" name="longitude" type="number" step="any" min="-180" max="180">
+                </div>
+              </div>
+              <div class="field">
+                <label for="store-radius">Raio de entrega (km)</label>
+                <input id="store-radius" name="raio_entrega_km" type="number" min="1" max="100" step="1" value="10">
+              </div>
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="field">
+              <label for="password">Senha</label>
+              <input id="password" name="senha" type="password" autocomplete="current-password" minlength="10" maxlength="72" required>
+              <small id="password-hint" class="field-hint" hidden>Use pelo menos 10 caracteres.</small>
+            </div>
+            <button id="auth-submit" class="button button-primary button-wide" type="submit">Entrar na minha conta <span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="auth-switch"><span id="switch-copy">Ainda não tem uma conta?</span> <button id="switch-auth" class="text-button" type="button">Criar conta</button></p>
+          <p class="auth-footnote">Ao continuar, você confirma que tem 18 anos ou mais.</p>
+        </section>
+      </section>
+
+      <section id="dashboard" class="dashboard" hidden>
+        <div class="dashboard-header">
+          <div>
+            <p id="dashboard-eyebrow" class="eyebrow"><span class="eyebrow-line"></span> SEU ESPAÇO</p>
+            <h1 id="dashboard-title">Olá, <em>tudo bem?</em></h1>
+          </div>
+          <button id="signout-button" class="button button-quiet" type="button">Sair da conta</button>
+        </div>
+        <div id="customer-view" hidden>
+          <section class="location-panel">
+            <div class="location-copy">
+              <span class="location-icon" aria-hidden="true">⌖</span>
+              <div>
+                <h2>Onde entregamos?</h2>
+                <p>Use sua localização ou informe as coordenadas do endereço.</p>
+              </div>
+            </div>
+            <form id="location-form" class="location-form">
+              <div class="field">
+                <label for="customer-latitude">Latitude</label>
+                <input id="customer-latitude" type="number" step="any" min="-90" max="90" placeholder="-23.5505" required>
+              </div>
+              <div class="field">
+                <label for="customer-longitude">Longitude</label>
+                <input id="customer-longitude" type="number" step="any" min="-180" max="180" placeholder="-46.6333" required>
+              </div>
+              <button id="geolocation-button" class="button button-quiet" type="button" aria-label="Usar minha localização">Usar GPS</button>
+              <button class="button button-primary" type="submit">Buscar lojas <span aria-hidden="true">→</span></button>
+            </form>
+          </section>
+
+          <div class="shop-layout">
+            <section class="catalog-section">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow"><span class="eyebrow-line"></span> SELEÇÃO DA CASA</p>
+                  <h2>Lojas <em>por perto.</em></h2>
+                </div>
+                <label class="search-field">
+                  <span class="sr-only">Buscar bebidas</span>
+                  <span aria-hidden="true">⌕</span>
+                  <input id="product-search" type="search" placeholder="Buscar bebidas">
+                </label>
+              </div>
+              <div id="category-filters" class="filter-row" aria-label="Filtrar por categoria"></div>
+              <div id="store-list" class="store-list">
+                <div class="empty-state"><span aria-hidden="true">⌖</span><h3>Vamos encontrar sua loja?</h3><p>Informe sua localização para ver as opções que entregam aí.</p></div>
+              </div>
+            </section>
+
+            <aside class="cart-panel">
+              <div class="cart-heading">
+                <div><p class="eyebrow"><span class="eyebrow-line"></span> SEU PEDIDO</p><h2>Carrinho <span id="cart-count" class="count-pill">0</span></h2></div>
+                <span class="cart-symbol" aria-hidden="true">⌑</span>
+              </div>
+              <p id="cart-store-name" class="cart-store muted">Escolha uma loja para começar.</p>
+              <div id="cart-items" class="cart-items">
+                <div class="cart-empty">Seu carrinho está esperando<br>por algo gelado.</div>
+              </div>
+              <div class="cart-total"><span>Subtotal</span><strong id="cart-total">R$ 0,00</strong></div>
+              <button id="checkout-button" class="button button-primary button-wide" type="button" disabled>Finalizar pedido <span aria-hidden="true">→</span></button>
+              <p class="cart-footnote">O pedido será enviado somente após a confirmação.</p>
+            </aside>
+          </div>
+
+          <section class="orders-section">
+            <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> ACOMPANHAMENTO</p><h2>Seus <em>pedidos.</em></h2></div><button id="refresh-orders" class="button button-quiet" type="button">Atualizar</button></div>
+            <div id="customer-orders" class="order-grid"></div>
+          </section>
+        </div>
+
+        <div id="merchant-view" hidden>
+          <section class="merchant-grid">
+            <section class="merchant-card">
+              <div class="section-heading compact-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> CATÁLOGO DA LOJA</p><h2>Adicionar <em>produto.</em></h2></div></div>
+              <form id="product-form" class="product-form">
+                <div class="field"><label for="product-name">Nome</label><input id="product-name" name="nome" maxlength="120" required></div>
+                <div class="field"><label for="product-description">Descrição</label><textarea id="product-description" name="descricao" rows="2" maxlength="500"></textarea></div>
+                <div class="field-grid">
+                  <div class="field"><label for="product-category">Categoria</label><select id="product-category" name="categoria"><option value="cervejas">Cervejas</option><option value="destilados">Destilados</option><option value="vinhos">Vinhos</option><option value="sem_alcool">Sem álcool</option><option value="outros">Outros</option></select></div>
+                  <div class="field"><label for="product-price">Preço (R$)</label><input id="product-price" name="preco" type="number" min="0.01" max="1000000" step="0.01" required></div>
+                </div>
+                <div class="field-grid">
+                  <div class="field"><label for="product-stock">Estoque</label><input id="product-stock" name="estoque" type="number" min="0" max="100000" step="1" value="0" required></div>
+                  <div class="field"><label for="product-image">Imagem (opcional)</label><input id="product-image" name="imagem_url" type="url" maxlength="2048" placeholder="https://..."></div>
+                </div>
+                <button class="button button-primary" type="submit">Salvar produto <span aria-hidden="true">↗</span></button>
+              </form>
+            </section>
+            <section class="merchant-card">
+              <div class="section-heading compact-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> ESTOQUE</p><h2>Seus <em>produtos.</em></h2></div><button id="refresh-products" class="button button-quiet" type="button">Atualizar</button></div>
+              <div id="merchant-products" class="merchant-list"></div>
+            </section>
+          </section>
+          <section class="orders-section merchant-orders">
+            <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> OPERAÇÃO</p><h2>Pedidos <em>recebidos.</em></h2></div><button id="refresh-merchant-orders" class="button button-quiet" type="button">Atualizar</button></div>
+            <div id="merchant-orders" class="order-grid"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand-small" href="/" aria-label="Bebida Express, início"><span class="brand-mark" aria-hidden="true">B</span><span>BEBIDA<span class="brand-light">EXPRESS</span></span></a>
+      <span>Feito para brindar bons momentos. <strong>18+</strong></span>
+    </footer>
+  </body>
+  <script>
+    (() => {
+  const tokenKey = 'bebida-express-token';
+  const apiBase = (document.querySelector('meta[name="api-base"]')?.content || '').replace(/\/$/, '');
+  const categories = [
+    { id: 'todas', label: 'Todas' },
+    { id: 'cervejas', label: 'Cervejas' },
+    { id: 'destilados', label: 'Destilados' },
+    { id: 'vinhos', label: 'Vinhos' },
+    { id: 'sem_alcool', label: 'Sem álcool' },
+    { id: 'outros', label: 'Outros' },
+  ];
+  const statusLabels = {
+    recebido: 'Recebido',
+    em_preparacao: 'Em preparação',
+    saiu_para_entrega: 'Saiu para entrega',
+    entregue: 'Entregue',
+    cancelado: 'Cancelado',
+  };
+  const state = {
+    mode: 'api',
+    user: null,
+    stores: [],
+    cart: new Map(),
+    orders: [],
+    merchantProducts: [],
+    selectedCategory: 'todas',
+    search: '',
+    demoStore: null,
+  };
+
+  const $ = (selector) => document.querySelector(selector);
+  const authView = $('#auth-view');
+  const dashboard = $('#dashboard');
+  const customerView = $('#customer-view');
+  const merchantView = $('#merchant-view');
+  const messageBar = $('#app-message');
+  let messageTimer;
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function showMessage(message, kind = 'error') {
+    window.clearTimeout(messageTimer);
+    messageBar.textContent = message;
+    messageBar.dataset.kind = kind;
+    messageBar.hidden = false;
+    messageTimer = window.setTimeout(() => {
+      messageBar.hidden = true;
+    }, 6500);
+  }
+
+  function setModeBanner() {
+    const banner = $('#mode-banner');
+    if (state.mode === 'demo') {
+      banner.textContent = 'Demonstração local: catálogo e pedidos são fictícios e não são enviados nem persistidos no servidor.';
+      banner.hidden = false;
+    } else {
+      banner.hidden = true;
+    }
+  }
+
+  function getToken() {
+    try {
+      return localStorage.getItem(tokenKey);
+    } catch {
+      showMessage('O navegador bloqueou o armazenamento seguro da sessão. Verifique as permissões do site.');
+      return null;
+    }
+  }
+
+  async function apiRequest(path, options = {}) {
+    const headers = new Headers(options.headers || {});
+    headers.set('Accept', 'application/json');
+    if (options.body !== undefined) headers.set('Content-Type', 'application/json');
+    const token = getToken();
+    if (token) headers.set('Authorization', `Bearer ${token}`);
+
+    let response;
+    try {
+      response = await fetch(`${apiBase}${path}`, { ...options, headers });
+    } catch {
+      throw new Error('Não foi possível acessar a API. Confira se o servidor está ativo ou use a demonstração.');
+    }
+
+    let payload = {};
+    try {
+      payload = await response.json();
+    } catch {
+      if (response.ok) throw new Error('A API retornou uma resposta inválida.');
+    }
+    if (!response.ok) throw new Error(payload.error || 'Não foi possível concluir a solicitação.');
+    return payload;
+  }
+
+  function formatCurrency(value) {
+    return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value) || 0);
+  }
+
+  function formatDistance(value) {
+    const distance = Number(value);
+    if (!Number.isFinite(distance)) return '';
+    return distance < 1 ? `${Math.max(1, Math.round(distance * 1000))} m` : `${distance.toFixed(1)} km`;
+  }
+
+  function formatDate(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return 'Agora';
+    return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(date);
+  }
+
+  function resetViews() {
+    authView.hidden = true;
+    dashboard.hidden = true;
+    customerView.hidden = true;
+    merchantView.hidden = true;
+  }
+
+  function showAuth() {
+    resetViews();
+    authView.hidden = false;
+  }
+
+  function showDashboard() {
+    resetViews();
+    dashboard.hidden = false;
+    const isMerchant = state.user.tipo_usuario === 'lojista';
+    customerView.hidden = isMerchant;
+    merchantView.hidden = !isMerchant;
+    $('#dashboard-title').innerHTML = `Olá, <em>${escapeMarkup(state.user.nome.split(' ')[0])}.</em>`;
+    $('#dashboard-eyebrow').innerHTML = `<span class="eyebrow-line"></span> ${isMerchant ? 'PAINEL DO LOJISTA' : 'SEU ESPAÇO'}`;
+    setModeBanner();
+    if (isMerchant) {
+      void refreshMerchantData();
+    } else {
+      renderCategoryFilters();
+      renderCart();
+      renderOrders();
+      if (state.mode === 'demo') {
+        state.stores = [state.demoStore || makeDemoStore()];
+        setDemoLocation();
+        renderStores();
+        void refreshOrders();
+      }
+    }
+  }
+
+  function escapeMarkup(value) {
+    return String(value).replace(/[&<>"']/g, (character) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    })[character]);
+  }
+
+  function configureAuthForm() {
+    const creatingAccount = !$('#name-field').hidden;
+    const isMerchant = $('#role').value === 'lojista';
+    $('#store-fields').hidden = !(creatingAccount && isMerchant);
+    for (const id of ['store-name', 'store-address', 'store-latitude', 'store-longitude']) {
+      $(`#${id}`).required = creatingAccount && isMerchant;
+    }
+    $('#name').required = creatingAccount;
+    $('#password').autocomplete = creatingAccount ? 'new-password' : 'current-password';
+    $('#password-hint').hidden = !creatingAccount;
+    $('#auth-title').textContent = creatingAccount ? 'Crie sua conta.' : 'Boas-vindas.';
+    $('#auth-subtitle').textContent = creatingAccount
+      ? 'Leva só um minuto para começar.'
+      : 'Entre para continuar seu pedido.';
+    $('#auth-submit').firstChild.textContent = creatingAccount ? 'Criar minha conta ' : 'Entrar na minha conta ';
+    $('#switch-copy').textContent = creatingAccount ? 'Já tem uma conta?' : 'Ainda não tem uma conta?';
+    $('#switch-auth').textContent = creatingAccount ? 'Entrar' : 'Criar conta';
+  }
+
+  function setSession(user, mode, token) {
+    if (mode === 'api') {
+      try {
+        localStorage.setItem(tokenKey, token);
+      } catch {
+        throw new Error('O navegador não permitiu guardar a sessão. Ative o armazenamento local para entrar.');
+      }
+    }
+    state.mode = mode;
+    state.user = user;
+    state.stores = [];
+    state.cart.clear();
+    state.orders = [];
+    state.merchantProducts = [];
+    state.selectedCategory = 'todas';
+    state.search = '';
+    setModeBanner();
+    showDashboard();
+  }
+
+  function clearSession() {
+    try {
+      localStorage.removeItem(tokenKey);
+    } catch {
+      showMessage('Não foi possível limpar a sessão salva neste navegador.');
+    }
+    state.mode = 'api';
+    state.user = null;
+    state.stores = [];
+    state.orders = [];
+    state.cart.clear();
+    state.merchantProducts = [];
+    state.demoStore = null;
+    $('#mode-banner').hidden = true;
+    showAuth();
+  }
+
+  function makeDemoStore() {
+    return {
+      id: 'demo-store-01',
+      nome_fantasia: 'Adega Estação 27',
+      endereco: 'Centro · entrega demonstrativa',
+      distancia_km: 1.4,
+      produtos: [
+        { id: 'demo-p-1', nome: 'Pilsen Lager · 6 un.', descricao: 'Leve, refrescante e perfeita para compartilhar.', categoria: 'cervejas', preco: 28.9, estoque: 18 },
+        { id: 'demo-p-2', nome: 'IPA Serra Alta · 4 un.', descricao: 'Notas cítricas com amargor equilibrado.', categoria: 'cervejas', preco: 36.5, estoque: 12 },
+        { id: 'demo-p-3', nome: 'Vinho Tinto Reserva', descricao: 'Corpo médio, frutas vermelhas e final macio.', categoria: 'vinhos', preco: 64.9, estoque: 7 },
+        { id: 'demo-p-4', nome: 'Gin Botânico 750 ml', descricao: 'Aromático, com zimbro e notas de limão.', categoria: 'destilados', preco: 89.9, estoque: 5 },
+        { id: 'demo-p-5', nome: 'Água Tônica · 4 un.', descricao: 'Clássica, gelada e sem álcool.', categoria: 'sem_alcool', preco: 17.9, estoque: 20 },
+      ],
+    };
+  }
+
+  function startDemo() {
+    const role = $('#role').value;
+    state.demoStore = makeDemoStore();
+    state.stores = [state.demoStore];
+    state.orders = [];
+    state.merchantProducts = state.demoStore.produtos.map((product) => ({ ...product, ativo: true }));
+    try {
+      setSession({
+        id: role === 'lojista' ? 'demo-merchant' : 'demo-customer',
+        nome: role === 'lojista' ? 'Lojista demonstração' : 'Cliente demonstração',
+        email: 'demo@bebidaexpress.local',
+        tipo_usuario: role,
+      }, 'demo');
+      if (role === 'lojista') {
+        state.orders = [{
+          id: 'demo-order-01',
+          status: 'recebido',
+          total: '64.70',
+          criado_em: new Date().toISOString(),
+          cliente_nome: 'Cliente demonstração',
+          codigo_seguranca: '4821',
+          itens: [{ nome: 'Pilsen Lager · 6 un.', quantidade: 1, preco_unitario: '28.90' }, { nome: 'Água Tônica · 4 un.', quantidade: 2, preco_unitario: '17.90' }],
+        }];
+        renderMerchantOrders();
+      }
+    } catch (error) {
+      showMessage(error.message);
+    }
+  }
+
+  function setDemoLocation() {
+    $('#customer-latitude').value = '-23.5505';
+    $('#customer-longitude').value = '-46.6333';
+  }
+
+  function renderCategoryFilters() {
+    const container = $('#category-filters');
+    container.replaceChildren();
+    for (const category of categories) {
+      const chip = element('button', 'filter-chip', category.label);
+      chip.type = 'button';
+      chip.setAttribute('aria-pressed', String(state.selectedCategory === category.id));
+      chip.addEventListener('click', () => {
+        state.selectedCategory = category.id;
+        renderCategoryFilters();
+        renderStores();
+      });
+      container.append(chip);
+    }
+  }
+
+  function categoryLabel(value) {
+    return categories.find((category) => category.id === value)?.label || 'Outros';
+  }
+
+  function filteredProducts(store) {
+    return (store.produtos || []).filter((product) => {
+      const matchesCategory = state.selectedCategory === 'todas' || product.categoria === state.selectedCategory;
+      const phrase = state.search.trim().toLocaleLowerCase('pt-BR');
+      const matchesSearch = !phrase || `${product.nome} ${product.descricao || ''}`.toLocaleLowerCase('pt-BR').includes(phrase);
+      return matchesCategory && matchesSearch && Number(product.estoque) > 0;
+    });
+  }
+
+  function renderProduct(product, store) {
+    const card = element('article', 'product-card');
+    const visual = element('div', 'product-visual');
+    if (product.imagem_url) {
+      const image = element('img');
+      image.src = product.imagem_url;
+      image.alt = product.nome;
+      image.loading = 'lazy';
+      image.referrerPolicy = 'no-referrer';
+      image.addEventListener('error', () => {
+        visual.replaceChildren(element('span', 'bottle-symbol', '◉'));
+      }, { once: true });
+      visual.append(image);
+    } else {
+      visual.append(element('span', 'bottle-symbol', '◉'));
+    }
+    card.append(visual, element('h4', '', product.nome));
+    card.append(element('p', '', product.descricao || categoryLabel(product.categoria)));
+    const bottom = element('div', 'product-bottom');
+    bottom.append(element('strong', '', formatCurrency(product.preco)));
+    const addButton = element('button', 'add-button', '+');
+    addButton.type = 'button';
+    addButton.setAttribute('aria-label', `Adicionar ${product.nome} ao carrinho`);
+    addButton.addEventListener('click', () => addToCart(product, store));
+    bottom.append(addButton);
+    card.append(bottom);
+    return card;
+  }
+
+  function renderStores() {
+    const container = $('#store-list');
+    container.replaceChildren();
+
+    const visibleStores = state.stores
+      .map((store) => ({ store, products: filteredProducts(store) }))
+      .filter(({ products }) => products.length);
+
+    if (visibleStores.length === 0) {
+      const title = state.stores.length === 0 ? 'Vamos encontrar sua loja?' : 'Nenhuma bebida por aqui.';
+      const detail = state.stores.length === 0
+        ? 'Informe sua localização para ver as opções que entregam aí.'
+        : 'Tente outra categoria ou ajuste sua busca.';
+      const empty = element('div', 'empty-state');
+      empty.append(element('span', '', state.stores.length === 0 ? '⌖' : '◌'));
+      empty.append(element('h3', '', title), element('p', '', detail));
+      container.append(empty);
+      return;
+    }
+
+    for (const { store, products } of visibleStores) {
+      const card = element('article', 'store-card');
+      const heading = element('div', 'store-card-head');
+      const copy = element('div');
+      copy.append(element('h3', '', store.nome_fantasia), element('p', '', store.endereco));
+      heading.append(copy, element('span', 'distance-tag', formatDistance(store.distancia_km)));
+      const productGrid = element('div', 'product-grid');
+      for (const product of products) productGrid.append(renderProduct(product, store));
+      card.append(heading, productGrid);
+      container.append(card);
+    }
+  }
+
+  function addToCart(product, store) {
+    const firstItem = state.cart.values().next().value;
+    if (firstItem && firstItem.storeId !== store.id) {
+      const replace = window.confirm('O carrinho aceita produtos de uma loja por vez. Quer limpar o carrinho e começar outro?');
+      if (!replace) return;
+      state.cart.clear();
+    }
+    const current = state.cart.get(product.id);
+    if (current && current.quantity >= Number(product.estoque)) {
+      showMessage('A quantidade no carrinho já atingiu o estoque disponível.');
+      return;
+    }
+    if (current) current.quantity += 1;
+    else state.cart.set(product.id, {
+      product,
+      quantity: 1,
+      storeId: store.id,
+      storeName: store.nome_fantasia,
+    });
+    renderCart();
+    showMessage(`${product.nome} adicionado ao carrinho.`, 'success');
+  }
+
+  function renderCart() {
+    const container = $('#cart-items');
+    container.replaceChildren();
+    let itemCount = 0;
+    let total = 0;
+    for (const [productId, item] of state.cart) {
+      itemCount += item.quantity;
+      total += Number(item.product.preco) * item.quantity;
+      const row = element('div', 'cart-row');
+      const copy = element('div');
+      copy.append(element('h4', '', item.product.nome));
+      copy.append(element('p', '', formatCurrency(Number(item.product.preco) * item.quantity)));
+      const controls = element('div', 'quantity-control');
+      const minus = element('button', '', '−');
+      minus.type = 'button';
+      minus.setAttribute('aria-label', `Remover uma unidade de ${item.product.nome}`);
+      minus.addEventListener('click', () => changeCartQuantity(productId, -1));
+      const quantity = element('span', '', String(item.quantity));
+      const plus = element('button', '', '+');
+      plus.type = 'button';
+      plus.setAttribute('aria-label', `Adicionar uma unidade de ${item.product.nome}`);
+      plus.addEventListener('click', () => changeCartQuantity(productId, 1));
+      controls.append(minus, quantity, plus);
+      row.append(copy, controls);
+      container.append(row);
+    }
+    if (state.cart.size === 0) container.append(element('div', 'cart-empty', 'Seu carrinho está esperando por algo gelado.'));
+    $('#cart-count').textContent = String(itemCount);
+    $('#cart-total').textContent = formatCurrency(total);
+    $('#checkout-button').disabled = state.cart.size === 0;
+    const storeName = state.cart.values().next().value?.storeName;
+    $('#cart-store-name').textContent = storeName || 'Escolha uma loja para começar.';
+  }
+
+  function changeCartQuantity(productId, delta) {
+    const item = state.cart.get(productId);
+    if (!item) return;
+    if (delta > 0 && item.quantity >= Number(item.product.estoque)) {
+      showMessage('A quantidade no carrinho já atingiu o estoque disponível.');
+      return;
+    }
+    item.quantity += delta;
+    if (item.quantity <= 0) state.cart.delete(productId);
+    renderCart();
+  }
+
+  async function searchStores(latitude, longitude) {
+    if (state.mode === 'demo') {
+      const store = makeDemoStore();
+      store.distancia_km = 1.4;
+      state.stores = [store];
+      state.demoStore = store;
+      renderStores();
+      return;
+    }
+
+    try {
+      const query = new URLSearchParams({ lat: String(latitude), lon: String(longitude) });
+      const payload = await apiRequest(`/api/cliente/procurar-adegas?${query}`);
+      state.stores = payload.lojas || [];
+      renderStores();
+      showMessage(`${state.stores.length} loja(s) encontrada(s).`, 'success');
+    } catch (error) {
+      showMessage(error.message);
+    }
+  }
+
+  async function refreshOrders() {
+    if (state.mode === 'demo') {
+      renderOrders();
+      return;
+    }
+    try {
+      const payload = await apiRequest('/api/cliente/pedidos');
+      state.orders = payload.pedidos || [];
+      renderOrders();
+    } catch (error) {
+      showMessage(error.message);
+    }
+  }
+
+  function renderOrders() {
+    const container = $('#customer-orders');
+    if (!container) return;
+    container.replaceChildren();
+    if (!state.orders.length) {
+      container.append(element('p', 'empty-inline', 'Seus pedidos confirmados aparecerão aqui.'));
+      return;
+    }
+    for (const order of state.orders) {
+      const card = element('article', 'order-card');
+      const heading = element('div', 'order-card-head');
+      const title = element('div');
+      title.append(element('h3', '', order.nome_fantasia || 'Pedido Bebida Express'));
+      title.append(element('p', '', formatDate(order.criado_em)));
+      heading.append(title, element('span', 'status-tag', statusLabels[order.status] || order.status));
+      card.append(heading);
+      const items = (order.itens || []).map((item) => `${item.quantidade}× ${item.nome}`).join(' · ');
+      card.append(element('div', 'order-items', items || 'Itens do pedido'));
+      const foot = element('div', 'order-card-foot');
+      foot.append(element('span', '', `Pedido #${String(order.id).slice(0, 8)}`));
+      foot.append(element('strong', '', formatCurrency(order.total)));
+      card.append(foot);
+      if (order.codigo_seguranca && !['entregue', 'cancelado'].includes(order.status)) {
+        const code = element('div', 'security-code');
+        code.append(element('span', '', 'Código de confirmação da entrega'));
+        code.append(element('strong', '', order.codigo_seguranca));
+        card.append(code);
+      }
+      container.append(card);
+    }
+  }
+
+  async function checkout() {
+    if (state.cart.size === 0) return;
+    const latitude = Number($('#customer-latitude').value);
+    const longitude = Number($('#customer-longitude').value);
+    if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90
+      || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+      showMessage('Informe sua localização antes de finalizar o pedido.');
+      return;
+    }
+    const items = [...state.cart.entries()].map(([productId, item]) => ({
+      productId,
+      quantity: item.quantity,
+    }));
+    const storeId = state.cart.values().next().value.storeId;
+
+    if (state.mode === 'demo') {
+      if (!window.confirm('Criar um pedido fictício nesta demonstração? Ele não será enviado a uma loja.')) return;
+      for (const item of state.cart.values()) {
+        if (item.quantity > Number(item.product.estoque)) {
+          showMessage(`Estoque demonstrativo insuficiente para ${item.product.nome}.`);
+          return;
+        }
+      }
+      const order = {
+        id: `demo-${Date.now()}`,
+        status: 'recebido',
+        total: [...state.cart.values()].reduce((sum, item) => sum + Number(item.product.preco) * item.quantity, 0).toFixed(2),
+        codigo_seguranca: String(Math.floor(Math.random() * 10_000)).padStart(4, '0'),
+        criado_em: new Date().toISOString(),
+        nome_fantasia: state.cart.values().next().value.storeName,
+        itens: [...state.cart.values()].map(({ product, quantity }) => ({
+          nome: product.nome,
+          quantidade: quantity,
+          preco_unitario: product.preco,
+        })),
+      };
+      state.orders.unshift(order);
+      state.stores = state.stores.map((store) => ({
+        ...store,
+        produtos: store.produtos.map((product) => {
+          const item = state.cart.get(product.id);
+          return item ? { ...product, estoque: product.estoque - item.quantity } : product;
+        }),
+      }));
+      state.cart.clear();
+      renderCart();
+      renderOrders();
+      renderStores();
+      showMessage(`Pedido demonstrativo criado. Código de confirmação: ${order.codigo_seguranca}.`, 'success');
+      return;
+    }
+
+    if (!window.confirm('Confirmar pedido? O estoque será atualizado após a confirmação.')) return;
+    try {
+      const payload = await apiRequest('/api/cliente/pedido', {
+        method: 'POST',
+        body: JSON.stringify({ storeId, items, latitude, longitude }),
+      });
+      state.cart.clear();
+      renderCart();
+      showMessage(`Pedido confirmado! Seu código de entrega é ${payload.pedido.codigo_seguranca}.`, 'success');
+      await refreshOrders();
+      const store = state.stores.find((item) => item.id === storeId);
+      if (store) store.produtos = store.produtos.map((product) => {
+        const ordered = items.find((item) => item.productId === product.id);
+        return ordered ? { ...product, estoque: product.estoque - ordered.quantity } : product;
+      });
+      renderStores();
+    } catch (error) {
+      showMessage(error.message);
+    }
+  }
+
+  function renderMerchantProducts() {
+    const container = $('#merchant-products');
+    container.replaceChildren();
+    if (state.merchantProducts.length === 0) {
+      container.append(element('p', 'empty-inline', 'Cadastre seu primeiro produto para aparecer na busca.'));
+      return;
+    }
+    for (const product of state.merchantProducts) {
+      const row = element('div', 'merchant-product');
+      const copy = element('div');
+      copy.append(element('h3', '', product.nome));
+      copy.append(element('p', '', `${formatCurrency(product.preco)} · ${product.estoque} em estoque · ${product.ativo ? 'Ativo' : 'Pausado'}`));
+      const button = element('button', 'button button-quiet', product.ativo ? 'Pausar' : 'Ativar');
+      button.type = 'button';
+      button.addEventListener('click', () => toggleProduct(product));
+      row.append(copy, button);
+      container.append(row);
+    }
+  }
+
+  function renderMerchantOrders() {
+    const container = $('#merchant-orders');
+    if (!container) return;
+    container.replaceChildren();
+    if (state.orders.length === 0) {
+      container.append(element('p', 'empty-inline', 'Os novos pedidos da loja aparecerão aqui.'));
+      return;
+    }
+    for (const order of state.orders) {
+      const card = element('article', 'order-card');
+      const header = element('div', 'order-card-head');
+      const title = element('div');
+      title.append(element('h3', '', order.cliente_nome || 'Cliente'));
+      title.append(element('p', '', formatDate(order.criado_em)));
+      header.append(title, element('span', 'status-tag', statusLabels[order.status] || order.status));
+      card.append(header);
+      card.append(element('div', 'order-items', (order.itens || [])
+        .map((item) => `${item.quantidade}× ${item.nome}`).join(' · ') || 'Itens do pedido'));
+      const foot = element('div', 'order-card-foot');
+      foot.append(element('span', '', `Pedido #${String(order.id).slice(0, 8)}`));
+      foot.append(element('strong', '', formatCurrency(order.total)));
+      card.append(foot);
+
+      const nextStatus = {
+        recebido: 'em_preparacao',
+        em_preparacao: 'saiu_para_entrega',
+        saiu_para_entrega: 'entregue',
+      }[order.status];
+      if (nextStatus) {
+        const controls = element('div', 'order-actions');
+        let deliveryCode;
+        if (nextStatus === 'entregue') {
+          deliveryCode = element('input', 'delivery-code-input');
+          deliveryCode.type = 'text';
+          deliveryCode.inputMode = 'numeric';
+          deliveryCode.maxLength = 4;
+          deliveryCode.pattern = '[0-9]{4}';
+          deliveryCode.placeholder = 'Código de 4 dígitos';
+          deliveryCode.setAttribute('aria-label', `Código de entrega do pedido ${String(order.id).slice(0, 8)}`);
+          controls.append(deliveryCode);
+        }
+        const advance = element('button', 'button button-primary', {
+          em_preparacao: 'Iniciar preparo',
+          saiu_para_entrega: 'Saiu para entrega',
+          entregue: 'Confirmar entrega',
+        }[nextStatus]);
+        advance.type = 'button';
+        advance.addEventListener('click', () => updateOrderStatus(order, nextStatus, deliveryCode?.value.trim()));
+        controls.append(advance);
+        if (['recebido', 'em_preparacao'].includes(order.status)) {
+          const cancel = element('button', 'button button-quiet', 'Cancelar');
+          cancel.type = 'button';
+          cancel.addEventListener('click', () => updateOrderStatus(order, 'cancelado'));
+          controls.append(cancel);
+        }
+        card.append(controls);
+      }
+      container.append(card);
+    }
+  }
+
+  async function refreshMerchantData() {
+    if (state.mode === 'demo') {
+      renderMerchantProducts();
+      renderMerchantOrders();
+      return;
+    }
+    try {
+      const [products, orders] = await Promise.all([
+        apiRequest('/api/lojista/produtos'),
+        apiRequest('/api/lojista/pedidos'),
+      ]);
+      state.merchantProducts = products.produtos || [];
+      state.orders = orders.pedidos || [];
+      renderMerchantProducts();
+      renderMerchantOrders();
+    } catch (error) {
+      showMessage(error.message);
+    }
+  }
+
+  async function toggleProduct(product) {
+    const active = !product.ativo;
+    if (state.mode === 'demo') {
+      product.ativo = active;
+      renderMerchantProducts();
+      showMessage(`Produto ${active ? 'ativado' : 'pausado'} na demonstração.`, 'success');
+      return;
+    }
+    try {
+      const result = await apiRequest(`/api/lojista/produtos/${encodeURIComponent(product.id)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ ativo: active }),
+      });
+      state.merchantProducts = state.merchantProducts.map((item) => item.id === product.id ? result.produto : item);
+      renderMerchantProducts();
+      showMessage(`Produto ${active ? 'ativado' : 'pausado'}.`, 'success');
+    } catch (error) {
+      showMessage(error.message);
+    }
+  }
+
+  async function updateOrderStatus(order, status, code) {
+    if (status === 'entregue' && !/^\d{4}$/.test(code || '')) {
+      showMessage('Informe o código de entrega de quatro dígitos.');
+      return;
+    }
+    if (!window.confirm(`Atualizar o pedido para “${statusLabels[status]}”?`)) return;
+    if (state.mode === 'demo') {
+      if (status === 'entregue' && code !== order.codigo_seguranca) {
+        showMessage('O código de retirada não confere.');
+        return;
+      }
+      if (status === 'cancelado') {
+        showMessage('Pedido demonstrativo cancelado. Nenhum estoque real foi alterado.', 'success');
+      }
+      order.status = status;
+      renderMerchantOrders();
+      return;
+    }
+
+    try {
+      await apiRequest(`/api/lojista/pedidos/${encodeURIComponent(order.id)}/status`, {
+        method: 'PUT',
+        body: JSON.stringify({ status, ...(code ? { codigo_seguranca: code } : {}) }),
+      });
+      await refreshMerchantData();
+      showMessage('Status do pedido atualizado.', 'success');
+    } catch (error) {
+      showMessage(error.message);
+    }
+  }
+
+  async function createProduct(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const product = {
+      nome: String(formData.get('nome') || '').trim(),
+      descricao: String(formData.get('descricao') || '').trim(),
+      categoria: formData.get('categoria'),
+      preco: Number(formData.get('preco')),
+      estoque: Number(formData.get('estoque')),
+      imagem_url: String(formData.get('imagem_url') || '').trim() || null,
+    };
+
+    if (state.mode === 'demo') {
+      state.merchantProducts.unshift({ ...product, id: `demo-p-${Date.now()}`, ativo: true });
+      renderMerchantProducts();
+      form.reset();
+      $('#product-stock').value = '0';
+      showMessage('Produto adicionado apenas à demonstração local.', 'success');
+      return;
+    }
+    try {
+      const payload = await apiRequest('/api/lojista/produtos', {
+        method: 'POST',
+        body: JSON.stringify(product),
+      });
+      state.merchantProducts.unshift(payload.produto);
+      renderMerchantProducts();
+      form.reset();
+      $('#product-stock').value = '0';
+      showMessage('Produto cadastrado no catálogo.', 'success');
+    } catch (error) {
+      showMessage(error.message);
+    }
+  }
+
+  function updateAuthFields() {
+    const creatingAccount = !$('#name-field').hidden;
+    const isMerchant = $('#role').value === 'lojista';
+    $('#store-fields').hidden = !(creatingAccount && isMerchant);
+    for (const id of ['store-name', 'store-address', 'store-latitude', 'store-longitude']) {
+      $(`#${id}`).required = creatingAccount && isMerchant;
+    }
+  }
+
+  async function submitAuth(event) {
+    event.preventDefault();
+    const creatingAccount = !$('#name-field').hidden;
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const payload = {
+      email: String(formData.get('email') || '').trim(),
+      senha: String(formData.get('senha') || ''),
+      tipo_usuario: formData.get('tipo_usuario'),
+    };
+    if (creatingAccount) {
+      payload.nome = String(formData.get('nome') || '').trim();
+      if (payload.tipo_usuario === 'lojista') {
+        payload.nome_fantasia = String(formData.get('nome_fantasia') || '').trim();
+        payload.endereco = String(formData.get('endereco') || '').trim();
+        payload.latitude = Number(formData.get('latitude'));
+        payload.longitude = Number(formData.get('longitude'));
+        payload.raio_entrega_km = Number(formData.get('raio_entrega_km') || 10);
+      }
+    }
+
+    const submit = $('#auth-submit');
+    submit.disabled = true;
+    try {
+      const response = await apiRequest(
+        creatingAccount ? '/api/auth/cadastro' : '/api/auth/login',
+        { method: 'POST', body: JSON.stringify(payload) },
+      );
+      setSession(response.usuario, 'api', response.token);
+      showMessage(creatingAccount ? 'Conta criada com sucesso.' : 'Login realizado com sucesso.', 'success');
+    } catch (error) {
+      showMessage(error.message);
+    } finally {
+      submit.disabled = false;
+    }
+  }
+
+  async function restoreSession() {
+    const token = getToken();
+    if (!token) return;
+    try {
+      const response = await apiRequest('/api/auth/me');
+      state.mode = 'api';
+      state.user = response.usuario;
+      setModeBanner();
+      showDashboard();
+    } catch (error) {
+      if (error.message.includes('expirou') || error.message.includes('não está mais disponível')) {
+        try {
+          localStorage.removeItem(tokenKey);
+        } catch {
+          showMessage('Não foi possível limpar a sessão expirada do navegador.');
+        }
+      } else {
+        showMessage(error.message);
+      }
+    }
+  }
+
+  function useBrowserLocation() {
+    if (!navigator.geolocation) {
+      showMessage('Este navegador não oferece geolocalização. Informe latitude e longitude manualmente.');
+      return;
+    }
+    const button = $('#geolocation-button');
+    button.disabled = true;
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+        $('#customer-latitude').value = latitude.toFixed(6);
+        $('#customer-longitude').value = longitude.toFixed(6);
+        button.disabled = false;
+        void searchStores(latitude, longitude);
+      },
+      (error) => {
+        button.disabled = false;
+        const reason = error.code === error.PERMISSION_DENIED
+          ? 'Permita a localização no navegador ou informe as coordenadas manualmente.'
+          : 'Não foi possível obter sua localização. Tente novamente ou informe as coordenadas.';
+        showMessage(reason);
+      },
+      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 60_000 },
+    );
+  }
+
+  $('#switch-auth').addEventListener('click', () => {
+    $('#name-field').hidden = !$('#name-field').hidden;
+    configureAuthForm();
+    updateAuthFields();
+  });
+  $('#role').addEventListener('change', updateAuthFields);
+  $('#auth-form').addEventListener('submit', submitAuth);
+  $('#demo-button').addEventListener('click', startDemo);
+  $('#signout-button').addEventListener('click', clearSession);
+  $('#location-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const latitude = Number($('#customer-latitude').value);
+    const longitude = Number($('#customer-longitude').value);
+    if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90
+      || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+      showMessage('Informe uma latitude entre -90 e 90 e uma longitude entre -180 e 180.');
+      return;
+    }
+    void searchStores(latitude, longitude);
+  });
+  $('#geolocation-button').addEventListener('click', useBrowserLocation);
+  $('#product-search').addEventListener('input', (event) => {
+    state.search = event.target.value;
+    renderStores();
+  });
+  $('#checkout-button').addEventListener('click', checkout);
+  $('#refresh-orders').addEventListener('click', refreshOrders);
+  $('#product-form').addEventListener('submit', createProduct);
+  $('#refresh-products').addEventListener('click', refreshMerchantData);
+  $('#refresh-merchant-orders').addEventListener('click', refreshMerchantData);
+
+  configureAuthForm();
+  renderCategoryFilters();
+  showAuth();
+  void restoreSession();
+})();
+
+  </script>
+</html>
