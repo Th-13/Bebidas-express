@@ -3,6 +3,8 @@ import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import cookie from '@fastify/cookie';
 import { authRoutes } from '../modules/auth/auth.routes.js';
+import { lojasRoutes } from '../modules/lojas/lojas.routes.js';
+import { produtosRoutes } from '../modules/produtos/produtos.routes.js';
 
 export async function buildApp() {
   const app = Fastify({
@@ -23,6 +25,8 @@ export async function buildApp() {
   });
 
   await app.register(authRoutes);
+  await app.register(lojasRoutes);
+  await app.register(produtosRoutes);
 
   app.get('/health', async () => ({ ok: true, service: 'bebidas-express' }));
 
